@@ -8,26 +8,24 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
-  <div class="app-shell">
-    <!-- Mobile navigation backdrop -->
-    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+  <div class="page-layout">
+    <div id="sidebar-backdrop" class="sidebar-overlay" hidden></div>
 
-    <!-- Primary Sidebar Navigation -->
     <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
-      <div class="sidebar-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 16 16" fill="none">
-            <rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="2" y1="6.2" x2="14" y2="6.2" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="5" y1="9.3" x2="11" y2="9.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="5" y1="11.6" x2="8.5" y2="11.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <div class="sidebar-logo-area">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.35"/>
+            <line x1="2" y1="6" x2="14" y2="6" stroke="currentColor" stroke-width="1.35"/>
+            <line x1="5.5" y1="9.25" x2="10.5" y2="9.25" stroke="currentColor" stroke-width="1.35"/>
+            <line x1="5.5" y1="11.5" x2="8.5" y2="11.5" stroke="currentColor" stroke-width="1.35"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <span class="brand-name">Cadence</span>
-          <span class="brand-subtitle">Recurring Ledger</span>
+        <div class="logo-text">
+          <span class="logo-title">Cadence</span>
+          <span class="logo-tagline">Recurring Ledger</span>
         </div>
         <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Close navigation menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -36,10 +34,10 @@
         </button>
       </div>
 
-      <nav class="sidebar-nav">
-        <div class="nav-section-label">Ledger</div>
-        <button class="nav-item active" type="button" data-view="overview" aria-current="page">
-          <svg class="nav-icon" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <nav class="sidebar-menu">
+        <div class="menu-heading">Ledger</div>
+        <button class="menu-link active" type="button" data-view="overview" aria-current="page">
+          <svg class="menu-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/>
             <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/>
             <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/>
@@ -48,49 +46,49 @@
           <span>Overview</span>
         </button>
 
-        <button class="nav-item" type="button" data-view="subscriptions">
-          <svg class="nav-icon" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <button class="menu-link" type="button" data-view="subscriptions">
+          <svg class="menu-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
           </svg>
           <span>All Subscriptions</span>
-          <span class="nav-badge tabular" id="nav-count-all">0</span>
+          <span class="menu-count aligned-numbers" id="nav-count-all">0</span>
         </button>
 
-        <button class="nav-item" type="button" data-view="upcoming">
-          <svg class="nav-icon" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <button class="menu-link" type="button" data-view="upcoming">
+          <svg class="menu-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <circle cx="8" cy="8" r="5.75" stroke="currentColor" stroke-width="1.3"/>
             <path d="M8 4.75V8L10.25 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Upcoming (14d)</span>
-          <span class="nav-badge tabular" id="nav-count-upcoming">0</span>
+          <span class="menu-count aligned-numbers" id="nav-count-upcoming">0</span>
         </button>
 
-        <button class="nav-item" type="button" data-view="calendar">
-          <svg class="nav-icon" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <button class="menu-link" type="button" data-view="calendar">
+          <svg class="menu-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <rect x="2" y="3" width="12" height="11" rx="1.2" stroke="currentColor" stroke-width="1.3"/>
             <path d="M5 1.75V4.25M11 1.75V4.25M2 6.5H14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
           </svg>
           <span>Calendar</span>
         </button>
 
-        <button class="nav-item" type="button" data-view="archived">
-          <svg class="nav-icon" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <button class="menu-link" type="button" data-view="archived">
+          <svg class="menu-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <rect x="2" y="3" width="12" height="3" rx="0.8" stroke="currentColor" stroke-width="1.3"/>
             <path d="M3 6V12.5C3 13.05 3.45 13.5 4 13.5H12C12.55 13.5 13 13.05 13 12.5V6" stroke="currentColor" stroke-width="1.3"/>
             <path d="M6.5 9H9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
           </svg>
           <span>Cancelled / Paused</span>
-          <span class="nav-badge tabular" id="nav-count-archived">0</span>
+          <span class="menu-count aligned-numbers" id="nav-count-archived">0</span>
         </button>
       </nav>
 
-      <div class="sidebar-footer">
-        <div class="sidebar-summary">
-          <span class="sidebar-summary-label">Monthly normalized</span>
-          <span class="sidebar-summary-value tabular" id="sidebar-monthly-total">₹0</span>
-          <span class="sidebar-summary-meta" id="sidebar-alert-summary">No active alerts</span>
+      <div class="sidebar-bottom">
+        <div class="sidebar-total-box">
+          <span class="sidebar-total-label">Monthly normalized</span>
+          <span class="sidebar-total-amount aligned-numbers" id="sidebar-monthly-total">₹0</span>
+          <span class="sidebar-total-note" id="sidebar-alert-summary">No active alerts</span>
         </div>
-        <div class="sidebar-shortcuts" aria-label="Keyboard shortcuts">
+        <div class="shortcut-hints" aria-label="Keyboard shortcuts">
           <span><kbd>/</kbd> Search</span>
           <span><kbd>N</kbd> New</span>
           <span><kbd>Esc</kbd> Close</span>
@@ -98,42 +96,38 @@
       </div>
     </aside>
 
-    <!-- Main Content Column -->
-    <div class="main-column">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button id="menu-toggle-btn" class="icon-btn menu-toggle-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+    <div class="content-area">
+      <header class="top-header">
+        <div class="header-left">
+          <button id="menu-toggle-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
             </svg>
           </button>
           <div>
-            <div class="page-title-row">
-              <h1 class="page-title" id="page-title">Overview</h1>
-              <span id="header-health-pill" class="header-health-pill">Live ledger</span>
-            </div>
+            <h1 class="page-title" id="page-title">Overview</h1>
             <p class="page-subtitle" id="page-subtitle">Monthly commitments, upcoming renewals, and billing safeguards.</p>
           </div>
         </div>
 
-        <div class="topbar-actions">
-          <div class="search-quick-wrap">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <div class="header-actions">
+          <div class="search-box">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
               <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
             </svg>
             <input
               id="global-search"
               type="search"
-              class="input input-search"
+              class="input search-input"
               placeholder="Search subscriptions..."
               aria-label="Search subscriptions"
               autocomplete="off"
             >
-            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <kbd class="search-shortcut" aria-hidden="true">/</kbd>
           </div>
 
-          <div class="popover-anchor">
+          <div class="menu-wrapper">
             <button
               id="data-menu-btn"
               class="btn btn-secondary"
@@ -147,60 +141,50 @@
                 <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-            <div id="data-menu" class="popover-menu" role="menu" hidden>
-              <div class="popover-section-label">Export</div>
-              <button class="popover-item" type="button" role="menuitem" id="export-csv-btn">
+            <div id="data-menu" class="dropdown-menu" role="menu" hidden>
+              <div class="dropdown-heading">Export</div>
+              <button class="dropdown-item" type="button" role="menuitem" id="export-csv-btn">
                 <span>Export CSV</span>
-                <span class="popover-hint">.csv</span>
+                <span class="dropdown-shortcut">.csv</span>
               </button>
-              <button class="popover-item" type="button" role="menuitem" id="export-json-btn">
+              <button class="dropdown-item" type="button" role="menuitem" id="export-json-btn">
                 <span>Export JSON backup</span>
-                <span class="popover-hint">.json</span>
+                <span class="dropdown-shortcut">.json</span>
               </button>
-              <div class="popover-divider" role="separator"></div>
-              <div class="popover-section-label">Restore &amp; Manage</div>
-              <button class="popover-item" type="button" role="menuitem" id="import-json-btn">
+              <div class="dropdown-divider" role="separator"></div>
+              <div class="dropdown-heading">Restore &amp; Manage</div>
+              <button class="dropdown-item" type="button" role="menuitem" id="import-json-btn">
                 <span>Import JSON backup…</span>
-                <span class="popover-hint">Validate</span>
+                <span class="dropdown-shortcut">Validate</span>
               </button>
-              <button class="popover-item" type="button" role="menuitem" id="load-demo-btn">
+              <button class="dropdown-item" type="button" role="menuitem" id="load-demo-btn">
                 <span>Load sample ledger</span>
               </button>
-              <button class="popover-item popover-item-danger" type="button" role="menuitem" id="clear-all-btn">
+              <button class="dropdown-item dropdown-item-danger" type="button" role="menuitem" id="clear-all-btn">
                 <span>Clear all data…</span>
               </button>
             </div>
           </div>
 
           <button id="add-sub-btn" class="btn btn-primary" type="button">
-            <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M7 2.25V11.75M2.25 7H11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 2.25V11.75M2.25 7H11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
             <span>Add subscription</span>
           </button>
         </div>
       </header>
 
-      <main id="main-content" class="content" tabindex="-1">
-        <!-- VIEW: OVERVIEW -->
-        <section id="view-overview" class="view active" aria-labelledby="page-title"></section>
-
-        <!-- VIEW: ALL SUBSCRIPTIONS -->
-        <section id="view-subscriptions" class="view" hidden aria-label="All subscriptions"></section>
-
-        <!-- VIEW: UPCOMING RENEWALS (NEXT 14 DAYS) -->
-        <section id="view-upcoming" class="view" hidden aria-label="Upcoming renewals in next 14 days"></section>
-
-        <!-- VIEW: CALENDAR -->
-        <section id="view-calendar" class="view" hidden aria-label="Renewal calendar"></section>
-
-        <!-- VIEW: CANCELLED / PAUSED -->
-        <section id="view-archived" class="view" hidden aria-label="Cancelled and paused subscriptions"></section>
+      <main id="main-content" class="page-body" tabindex="-1">
+        <section id="view-overview" class="tab-panel active" aria-labelledby="page-title"></section>
+        <section id="view-subscriptions" class="tab-panel" hidden aria-label="All subscriptions"></section>
+        <section id="view-upcoming" class="tab-panel" hidden aria-label="Upcoming renewals in next 14 days"></section>
+        <section id="view-calendar" class="tab-panel" hidden aria-label="Renewal calendar"></section>
+        <section id="view-archived" class="tab-panel" hidden aria-label="Cancelled and paused subscriptions"></section>
       </main>
     </div>
   </div>
 
-  <!-- MODAL: ADD / EDIT SUBSCRIPTION -->
   <div id="sub-modal" class="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
       <div class="modal-header">
@@ -237,7 +221,7 @@
 
             <div class="field">
               <label for="sub-amount" class="field-label">Billing amount (₹) <span class="required-mark">*</span></label>
-              <input id="sub-amount" name="amount" type="number" class="input tabular" min="0.01" step="0.01" placeholder="649" required>
+              <input id="sub-amount" name="amount" type="number" class="input aligned-numbers" min="0.01" step="0.01" placeholder="649" required>
               <span class="field-error" id="err-amount" aria-live="polite"></span>
             </div>
 
@@ -249,12 +233,12 @@
                 <option value="quarterly">Quarterly</option>
                 <option value="annual">Annual</option>
               </select>
-              <span class="field-hint tabular" id="monthly-eq-preview">Monthly equivalent: ₹0</span>
+              <span class="field-hint aligned-numbers" id="monthly-eq-preview">Monthly equivalent: ₹0</span>
             </div>
 
             <div class="field">
               <label for="sub-prev-amount" class="field-label">Previous amount (₹)</label>
-              <input id="sub-prev-amount" name="previousAmount" type="number" class="input tabular" min="0" step="0.01" placeholder="Optional — detects hikes">
+              <input id="sub-prev-amount" name="previousAmount" type="number" class="input aligned-numbers" min="0" step="0.01" placeholder="Optional — detects hikes">
               <span class="field-hint" id="price-hike-preview">Log prior rate to flag increases.</span>
               <span class="field-error" id="err-previousAmount" aria-live="polite"></span>
             </div>
@@ -271,13 +255,13 @@
 
             <div class="field">
               <label for="sub-next-renewal" class="field-label">Next renewal date</label>
-              <input id="sub-next-renewal" name="nextRenewalDate" type="date" class="input tabular">
+              <input id="sub-next-renewal" name="nextRenewalDate" type="date" class="input aligned-numbers">
               <span class="field-error" id="err-nextRenewalDate" aria-live="polite"></span>
             </div>
 
             <div class="field">
               <label for="sub-trial-end" class="field-label">Free trial end date</label>
-              <input id="sub-trial-end" name="trialEndDate" type="date" class="input tabular">
+              <input id="sub-trial-end" name="trialEndDate" type="date" class="input aligned-numbers">
               <span class="field-hint">Highlighted when ending within 72 hours.</span>
               <span class="field-error" id="err-trialEndDate" aria-live="polite"></span>
             </div>
@@ -327,7 +311,6 @@
     </div>
   </div>
 
-  <!-- MODAL: IMPORT JSON BACKUP -->
   <div id="import-modal" class="modal-backdrop" hidden>
     <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
       <div class="modal-header">
@@ -344,7 +327,7 @@
 
       <div class="modal-body">
         <div class="import-dropzone" id="import-dropzone">
-          <input id="import-file-input" type="file" accept=".json,application/json" class="sr-only">
+          <input id="import-file-input" type="file" accept=".json,application/json" class="screen-reader-only">
           <div class="dropzone-content">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path d="M9 11.5V3.5M9 3.5L5.75 6.75M9 3.5L12.25 6.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
@@ -357,7 +340,7 @@
 
         <div class="field" style="margin-top: 12px;">
           <label for="import-raw-json" class="field-label">Or paste JSON directly</label>
-          <textarea id="import-raw-json" class="input textarea mono" rows="4" placeholder='{"schema":"cadence-subscriptions","version":1,"subscriptions":[...]}'></textarea>
+          <textarea id="import-raw-json" class="input textarea code-text" rows="4" placeholder='{"schema":"cadence-subscriptions","version":1,"subscriptions":[...]}'></textarea>
         </div>
 
         <div id="import-validation-box" class="validation-box" hidden></div>
@@ -405,7 +388,6 @@
     </div>
   </div>
 
-  <!-- MODAL: CONFIRMATION DIALOG -->
   <div id="confirm-modal" class="modal-backdrop" hidden>
     <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
       <div class="modal-header">
@@ -428,7 +410,6 @@
     </div>
   </div>
 
-  <!-- Toast notifications -->
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <script src="app.js"></script>
